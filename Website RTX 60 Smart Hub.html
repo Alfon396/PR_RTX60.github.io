@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RTX60.id | Pusat Informasi Peluncuran NVIDIA GeForce RTX 60 Series</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#0a0a0a;--mut:#6b6b6b;--line:#e2e2e2;--card:#f2f2f2;--ok:#76b900;--wt:#ffd23f;--wn:#ff5a36;--inv:#0a0a0a;--invf:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0b;--fg:#f4f4f4;--mut:#9a9a9a;--line:#2a2a2a;--card:#161616;--inv:#f4f4f4;--invf:#0a0a0a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0b0b;--fg:#f4f4f4;--mut:#9a9a9a;--line:#2a2a2a;--card:#161616;--inv:#f4f4f4;--invf:#0a0a0a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--fg);border-radius:99px;padding:9px 20px;font-weight:600;text-decoration:none;background:none;cursor:pointer;transition:background .2s,color .2s}
+.pill:hover,.pill.on{background:var(--inv);color:var(--invf)}.pill.fill{background:var(--inv);color:var(--invf)}.pill.fill:hover{background:var(--ok);color:#000;border-color:var(--ok)}
+.pill:disabled{opacity:.4;cursor:not-allowed}
+.st{display:inline-block;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600;color:#000;white-space:nowrap}.ok{background:var(--ok)}.wait{background:var(--wt)}.warn{background:var(--wn)}
+.ph{background:var(--wn);color:#000;padding:0 5px;border-radius:4px;font-style:normal;font-weight:600}
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;padding:14px 4vw;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .lg{font-weight:800;font-size:22px;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+nav .ls{display:flex;gap:2px;border:1.5px solid var(--fg);border-radius:99px;padding:3px;overflow-x:auto}
+nav .ls a{padding:5px 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+nav .ls a.cur{background:var(--inv);color:var(--invf)}
+nav .th{width:40px;height:40px;padding:0;justify-content:center}
+@media(max-width:820px){nav{flex-wrap:wrap}nav .ls{order:3;width:100%}nav .dft{display:none}}
+/* layout */
+section{padding:clamp(56px,9vw,120px) 4vw;border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:end;margin-bottom:clamp(28px,5vw,56px)}
+.sh h2{font-size:clamp(44px,8.5vw,128px);line-height:.88;letter-spacing:-.05em;font-weight:800;margin:0}
+.sh p{margin:0 0 16px;color:var(--mut);max-width:42ch}
+@media(max-width:820px){.sh{grid-template-columns:1fr}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+/* hero */
+#hero{padding-top:clamp(40px,6vw,80px);position:relative;overflow:hidden}
+h1{font-size:clamp(60px,15vw,240px);line-height:1.08;letter-spacing:-.05em;font-weight:800;margin:0 0 .22em}
+h1 span{display:block;overflow:hidden;padding-bottom:.1em}h1 i{display:block;font-style:normal;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2) i{animation-delay:.12s}h1 span:nth-child(3) i{animation-delay:.24s}
+@keyframes up{from{transform:translateY(105%)}}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-top:32px}
+.hg p{font-size:clamp(19px,2vw,24px);max-width:36ch;margin:0 0 20px}
+@media(max-width:820px){.hg{grid-template-columns:1fr}}
+.top{background:var(--card);border-radius:22px;padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.top small{color:var(--mut);font-weight:600}.top b{font-size:clamp(22px,2.6vw,32px);line-height:1.15;letter-spacing:-.03em;font-weight:600;transition:opacity .3s}
+.top div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bdg{--logo:url(data:image/png;base64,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);position:absolute;right:4vw;top:clamp(24px,4vw,64px);width:clamp(150px,20vw,280px);aspect-ratio:520/101;background:var(--fg);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}@media(max-width:820px){.bdg{position:static;margin-bottom:28px}}
+@keyframes spin{to{transform:rotate(360deg)}}.bdg text{font-size:13.5px;font-weight:800;fill:var(--fg);letter-spacing:.14em}
+.mq{overflow:hidden;white-space:nowrap;border-block:1.5px solid var(--fg);font-size:clamp(28px,4vw,56px);font-weight:800;letter-spacing:-.04em;padding:10px 0}
+.mq div{display:inline-block;animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+/* status */
+.row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:20px 0;border-top:1px solid var(--line);font-size:clamp(20px,2.6vw,34px);letter-spacing:-.03em;font-weight:600;transition:padding .25s}
+.row:hover{padding-left:16px}.row small{display:block;font-size:14px;color:var(--mut);font-weight:400;letter-spacing:0}
+.ph4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:40px}
+.ph4 div{background:var(--card);border-radius:18px;padding:20px;min-height:130px}.ph4 b{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:6px}.ph4 span{color:var(--mut);font-size:15px}
+/* tanya */
+.vt{display:grid;grid-template-columns:72px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.vt em{font-style:normal;font-size:clamp(34px,5vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.vt p{margin:0;font-size:clamp(18px,2.2vw,28px);letter-spacing:-.02em;font-weight:600;line-height:1.2}
+.ask{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+input[type=text],input[type=email],select,textarea{width:100%;padding:13px 16px;border:1.5px solid var(--fg);border-radius:14px;background:var(--bg)}
+.ask input{flex:1;min-width:220px;width:auto}
+/* rumor */
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.rc{border-radius:22px;background:var(--card);padding:24px;min-height:260px;text-align:left;border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,background .25s}
+.rc:hover{transform:translateY(-6px)}.rc b{font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.03em;font-weight:600}
+.rc .v{display:none;font-size:16px}.rc.open{background:var(--inv);color:var(--invf)}.rc.open b{font-size:19px}.rc.open .v{display:block}.rc.open .h{display:none}
+.rc .h{color:var(--mut);font-weight:600}
+/* aman */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}@media(max-width:820px){.two{grid-template-columns:1fr}}
+label.c{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}label.c input{margin-top:6px;width:18px;height:18px;accent-color:var(--ok)}
+.vd{margin-top:16px;padding:18px;border-radius:18px;background:var(--card)}
+table{border-collapse:collapse;width:100%}th{text-align:left;color:var(--mut);font-weight:600;font-size:14px;padding:0 12px 10px}
+td{padding:16px 12px;border-top:1px solid var(--line);font-weight:600;font-size:18px;letter-spacing:-.02em}tbody tr{transition:background .2s,color .2s}tbody tr:hover{background:var(--inv);color:var(--invf)}
+.tw{overflow-x:auto}
+/* pers */
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.mc{border:0;background:var(--card);border-radius:22px;padding:24px;min-height:220px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:background .25s,color .25s}
+.mc:hover{background:var(--inv);color:var(--invf)}.mc b{font-size:28px;letter-spacing:-.03em;line-height:1.1}.mc span{font-weight:600}
+/* hero slider */
+.ht{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.ht h1{font-size:clamp(56px,8.6vw,170px);margin:0}
+@media(max-width:820px){.ht{grid-template-columns:1fr}.ht h1{font-size:clamp(60px,15vw,240px);margin:0 0 .15em}}
+.sl{position:relative;min-width:0}
+.sl-v{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#1c2b0b,#050505)}
+.sl-s{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}.sl-s.on{opacity:1}
+.sl-s img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+.sl-s.on img{animation:kb 6s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.sl-s figcaption{position:absolute;left:14px;bottom:14px;padding:7px 14px;border-radius:99px;background:rgba(0,0,0,.62);color:#fff;font-weight:600;font-size:14px;opacity:0;transform:translateY(12px);transition:opacity .6s .35s,transform .6s .35s}
+.sl-s.on figcaption{opacity:1;transform:none}
+.sl-n{position:absolute;top:50%;translate:0 -50%;width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer;opacity:0;transition:opacity .25s,background .25s;z-index:2}
+.sl-n.p{left:10px}.sl-n.n{right:10px}.sl-v:hover .sl-n,.sl-n:focus-visible{opacity:1}.sl-n:hover{background:var(--ok);color:#000}
+@media(hover:none){.sl-n{opacity:.85}}
+.sl-d{display:flex;gap:8px;margin-top:12px}
+.sl-d button{position:relative;flex:1;height:5px;border:0;border-radius:99px;background:var(--line);overflow:hidden;padding:0;cursor:pointer}
+.sl-d i{position:absolute;inset:0;background:var(--ok);transform:scaleX(0);transform-origin:left}
+.sl-d .done i{transform:scaleX(1)}.sl-d .on i{animation:pg 4.5s linear forwards}
+@keyframes pg{to{transform:scaleX(1)}}
+.sl:hover .on i,.sl:hover .sl-s.on img,.sl:focus-within .on i{animation-play-state:paused}
+.sl-c{color:var(--mut);font-size:12px;margin:8px 0 0}
+.pill[disabled]{opacity:.55;cursor:default;pointer-events:none}
+/* sentimen progress */
+.mp{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.mp i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--ok),#bff54a);transition:width 1.8s cubic-bezier(.2,.7,.2,1)}
+.mp+small{display:block;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+#mn{font-variant-numeric:tabular-nums}
+.bar.z div{width:0!important}
+/* daftar */
+.gf{background:#fff;border-radius:22px;overflow:hidden;max-width:640px}.gf iframe{display:block;width:100%;height:1395px;border:0}@media(max-width:820px){.gf iframe{height:1500px}}
+#daftar{background:var(--inv);color:var(--invf)}#daftar .sh p{color:inherit;opacity:.7}
+#daftar input,#daftar select,#daftar textarea{background:transparent;border-color:var(--invf);color:var(--invf)}
+#daftar label{display:block;font-weight:600;margin:14px 0 4px}#daftar label.c{display:flex;font-weight:400;border:0;padding:6px 0}
+#daftar .pill{border-color:var(--invf);color:var(--invf)}#daftar .pill:hover,#daftar .pill.fill{background:var(--ok);color:#000;border-color:var(--ok)}
+.tix{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:22px;padding:20px;border:1.5px dashed var(--invf);border-radius:18px}
+.tix svg{width:130px;height:130px;background:#fff;border-radius:10px;padding:6px;flex:none}
+/* faq */
+details{border-top:1px solid var(--line);padding:20px 0}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:clamp(20px,2.4vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.2}
+summary::after{content:"+";font-size:1.3em;line-height:.9;transition:transform .25s}details[open] summary::after{transform:rotate(45deg)}details p{margin:14px 0 0;color:var(--mut);max-width:60ch}
+/* war */
+#war{background:var(--card)}
+.bar{display:flex;height:70px;border-radius:99px;overflow:hidden;font-weight:600;color:#000;margin:18px 0}
+.bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:width .9s cubic-bezier(.7,0,.2,1)}
+.bar div::before{content:attr(data-s)}
+.bar div:nth-child(1){background:var(--ok);width:42%}.bar.t div:nth-child(1){width:55%}.bar div:nth-child(2){background:#cfcfcf;width:23%}.bar.t div:nth-child(2){width:25%}.bar div:nth-child(3){background:var(--wn);width:35%}.bar.t div:nth-child(3){width:20%}
+.iss{display:grid;grid-template-columns:150px 1fr 50px;gap:14px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:14px 0;cursor:pointer;text-align:left;font-weight:600}
+.iss i{display:block;height:14px;border-radius:99px;background:var(--fg);transition:width .6s}.iss:hover i{background:var(--wn)}
+.rs{margin-top:20px;padding:22px;background:var(--bg);border-radius:18px}
+/* drawer */
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);z-index:60;background:var(--bg);border-left:1.5px solid var(--fg);padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(28px + env(safe-area-inset-bottom,0px));overflow:auto;transform:translateX(105%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+#dr.on{transform:none}#dr h3{font-size:44px;letter-spacing:-.05em;line-height:1;margin:20px 0 20px}
+#dr .x{float:right}#dr label{display:block;font-weight:600;margin:14px 0 4px}#dr table td{font-size:16px;padding:12px 8px}#dr table tr:hover{background:none;color:inherit}
+#cur{position:fixed;left:0;top:0;z-index:90;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ok);pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#000;mix-blend-mode:normal;transition:width .2s,height .2s,margin .2s;opacity:0}
+#cur.big{width:74px;height:74px;margin:-37px 0 0 -37px}
+footer{padding:clamp(48px,8vw,100px) 4vw calc(40px + env(safe-area-inset-bottom,0px))}
+footer .big{font-size:clamp(70px,24vw,380px);font-weight:800;letter-spacing:-.07em;line-height:.8;margin:30px 0 20px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;color:var(--mut);font-size:15px}footer .cols b{color:var(--fg);display:block;margin-bottom:6px}
+#pre{position:fixed;inset:0;z-index:100;background:var(--inv);color:var(--invf);display:flex;flex-direction:column;justify-content:space-between;padding:6vw;cursor:pointer;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+#pre b{font-size:clamp(90px,28vw,420px);line-height:.8;letter-spacing:-.07em;font-weight:800}#pre p{margin:0;font-weight:600;font-size:clamp(16px,2vw,24px)}
+/* smart hub */
+#hub[hidden],main[hidden]{display:none}
+#hub section{padding-top:clamp(36px,5vw,72px)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.hx{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}@media(max-width:820px){.hx{grid-template-columns:1fr}}
+.box{background:var(--card);border-radius:22px;padding:24px;min-width:0}.box h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.04em;line-height:1.1;margin:0 0 14px}
+#log{height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.msg{max-width:85%;padding:12px 16px;border-radius:18px;background:var(--bg);animation:pop .3s both;overflow-wrap:anywhere}.msg.me{align-self:flex-end;background:var(--inv);color:var(--invf)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chips .pill{padding:6px 14px;font-size:14px}
+.res{margin-top:14px;padding:18px;border-radius:18px;background:var(--bg)}
+.fl{display:block;font-weight:600;margin:14px 0 6px}
+.meter{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0}.meter i{display:block;height:100%;width:0;transition:width .8s,background .4s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* logo di barisnya sendiri agar galeri tidak menimpanya */
+#hero .bdg{position:static;margin:0 0 clamp(20px,3vw,36px) auto}
+@media(max-width:820px){#hero .bdg{margin-left:0}}
+/* rise up & rise down, berulang setiap scroll */
+@media(prefers-reduced-motion:no-preference){
+.rv,.rv.row{opacity:0;transform:translateY(48px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),padding .25s}
+.rv.atas,.rv.row.atas{transform:translateY(-48px)}
+.rv.in,.rv.row.in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="pre" role="status" aria-label="Memuat"><p id="pm">Memuat harga resmi… belum ada, kok.</p><b id="pc">0</b></div>
+<div id="cur" aria-hidden="true"></div>
+
+<nav aria-label="Navigasi utama">
+<a class="lg" href="#hero">NVIDIA</a>
+<div class="ls"><a href="#status">Status</a><a href="#tanya">Tanya</a><a href="#rumor">Rumor</a><a href="#aman">Beli aman</a><a href="#pers">Pers</a><a href="#faq">FAQ</a><a href="#smart-hub" id="hl">Smart Hub ✦</a></div>
+<a class="pill fill dft" href="#daftar">Daftar acara</a>
+<button class="pill th" id="th" aria-label="Ganti tema">◐</button>
+</nav>
+
+<main>
+<section id="hero">
+<div class="bdg" role="img" aria-label="Logo NVIDIA"></div>
+<div class="ht"><h1 aria-label="Harga? Stok? Tanya langsung."><span><i>Harga?</i></span><span><i>Stok?</i></span><span><i>Tanya.</i></span></h1><div class="sl" id="sl" role="region" aria-roledescription="carousel" aria-label="Galeri NVIDIA GeForce RTX">
+<div class="sl-v"><figure class="sl-s"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/geforce/graphics-cards/50-series/rtx-5090/_jcr_content/root/responsivegrid/nv_container_975461298/nv_carousel_home/item_1733731197698.coreimg.jpeg/1788439976770/geforce-rtx-5090-gallery-shot-1-ari.jpeg" alt="Foto resmi NVIDIA GeForce RTX 5090" referrerpolicy="no-referrer" onerror="this.style.display='none'"><figcaption>GeForce RTX 5090</figcaption></figure><figure class="sl-s"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/geforce/graphics-cards/50-series/rtx-5090/_jcr_content/root/responsivegrid/nv_container_975461298/nv_carousel_home/item_1733731224048.coreimg.jpeg/1788439976780/geforce-rtx-5090-gallery-shot-2-ari.jpeg" alt="Foto resmi NVIDIA GeForce RTX 5090 dari sudut lain" referrerpolicy="no-referrer" onerror="this.style.display='none'"><figcaption>GeForce RTX 5090 · sudut lain</figcaption></figure><figure class="sl-s"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/geforce/graphics-cards/50-series/rtx-5090/_jcr_content/root/responsivegrid/nv_container_975461298/nv_carousel_home/item_1733731229185.coreimg.jpeg/1788439976789/geforce-rtx-5090-gallery-shot-3-ari.jpeg" alt="Foto detail NVIDIA GeForce RTX 5090" referrerpolicy="no-referrer" onerror="this.style.display='none'"><figcaption>GeForce RTX 5090 · detail</figcaption></figure><figure class="sl-s"><img src="https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/graphic-cards/50-series/geforce-rtx-50series-og-1200x630.jpg" alt="Visual resmi NVIDIA GeForce RTX 50 Series" referrerpolicy="no-referrer" onerror="this.style.display='none'"><figcaption>Seri GeForce RTX 50</figcaption></figure><figure class="sl-s"><img src="https://www.nvidia.com/content/nvidiaGDC/us/en_US/geforce/graphics-cards/50-series/50-series-reference-module/_jcr_content/root/responsivegrid/nv_container/nv_container/nv_image.coreimg.jpeg/1788350696248/geforce-rtx-50-series-architecture-ari.jpeg" alt="Ilustrasi resmi arsitektur NVIDIA Blackwell" referrerpolicy="no-referrer" onerror="this.style.display='none'"><figcaption>Arsitektur NVIDIA Blackwell</figcaption></figure><figure class="sl-s"><img src="https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/graphic-cards/50-series/rtx-5080/geforce-ray-tracing-half-life-2-rtx-on-2048.jpg" alt="Cuplikan game dengan ray tracing RTX On dari NVIDIA" referrerpolicy="no-referrer" onerror="this.style.display='none'"><figcaption>Ray tracing: RTX On</figcaption></figure><button type="button" class="sl-n p" aria-label="Slide sebelumnya">‹</button><button type="button" class="sl-n n" aria-label="Slide berikutnya">›</button></div>
+<div class="sl-d"><button type="button" aria-label="Slide 1"><i></i></button><button type="button" aria-label="Slide 2"><i></i></button><button type="button" aria-label="Slide 3"><i></i></button><button type="button" aria-label="Slide 4"><i></i></button><button type="button" aria-label="Slide 5"><i></i></button><button type="button" aria-label="Slide 6"><i></i></button></div>
+<p class="sl-c">Gambar resmi NVIDIA GeForce RTX 50 Series © NVIDIA, dimuat dari nvidia.com sebagai placeholder visual.</p>
+</div></div>
+<div class="hg">
+<div><p>Pusat informasi peluncuran NVIDIA GeForce RTX 60 Series di Indonesia. Apa yang sudah pasti, apa yang belum, dan di mana kamu bisa bertanya langsung.</p><a class="pill fill" href="#tanya">Kirim pertanyaan ↗</a> <a class="pill" href="#status">Lihat status</a></div>
+<div class="top" data-cur="Dukung"><small>Pertanyaan teratas hari ini</small><b id="tq">…</b><div><span class="st wait" id="tv">0 suara</span><button class="pill" id="tb">▲ Dukung</button></div></div>
+</div>
+</section>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="status">
+<div class="sh rv"><h2>Papan status</h2><div><p>Yang sudah pasti dan yang belum. Kami tidak menyebut angka sebelum dikonfirmasi.</p><a class="pill" href="#faq">Baca FAQ</a></div></div>
+<div class="row rv"><div>Acara peluncuran hybrid<small>Hadir langsung + livestream</small></div><span class="st ok">Terkonfirmasi</span></div>
+<div class="row rv"><div>Sesi Q&amp;A terbuka soal harga dan stok</div><span class="st ok">Terkonfirmasi</span></div>
+<div class="row rv"><div>Pembelian hanya lewat mitra resmi</div><span class="st ok">Terkonfirmasi</span></div>
+<div class="row rv"><div>Tanggal dan lokasi acara <i class="ph">[tanggal]</i></div><span class="st wait">Segera diumumkan</span></div>
+<div class="row rv"><div>Harga rekomendasi (MSRP) dan harga di Indonesia</div><span class="st wait">Saat peluncuran</span></div>
+<div class="row rv"><div>Ketersediaan dan daftar mitra resmi</div><span class="st wait">Saat peluncuran</span></div>
+<div class="row rv"><div>Data performa dan kebutuhan daya</div><span class="st wait">Saat peluncuran</span></div>
+<div class="ph4">
+<div class="rv"><b>Pre-launch</b><span>Teaser, “Notify Me”, pendaftaran acara.</span></div>
+<div class="rv"><b>Hari peluncuran</b><span>Keynote, demo game nyata, Q&amp;A, livestream.</span></div>
+<div class="rv"><b>Embargo ulasan</b><span>Reviewer independen tayang <i class="ph">[tanggal]</i>.</span></div>
+<div class="rv"><b>Ketersediaan</b><span>Penjualan di mitra resmi <i class="ph">[tanggal]</i>.</span></div>
+<div class="rv"><b>Post-launch</b><span>Rekaman keynote, survei, info Game Ready Driver.</span></div>
+</div>
+</section>
+
+<section id="tanya">
+<div class="sh rv"><h2>Tanya langsung</h2><div><p>Pertanyaan dengan suara terbanyak dijawab lebih dulu di sesi Q&amp;A terbuka.</p></div></div>
+<div id="ql"></div>
+<div class="ask"><input type="text" id="qi" maxlength="140" aria-label="Pertanyaan baru" placeholder="Tulis pertanyaanmu…"><button class="pill fill" id="qa">Kirim</button></div>
+<p style="color:var(--mut);font-size:14px" id="qm">Prototipe: pertanyaan hanya tampil di halaman ini dan tidak dikirim.</p>
+</section>
+
+<section id="rumor">
+<div class="sh rv"><h2>Fakta atau rumor?</h2><div><p>Klik kartu untuk melihat status resminya.</p></div></div>
+<div class="cg">
+<button class="rc" data-cur="Cek"><b>“Harga naik berkali lipat.”</b><span class="h">Ketuk untuk cek</span><span class="v"><span class="st wait">Belum dikonfirmasi</span><br>Belum ada harga resmi. Angka yang beredar bukan dari NVIDIA. MSRP diumumkan saat peluncuran di nvidia.com/id.</span></button>
+<button class="rc" data-cur="Cek"><b>“Stok pasti habis dalam semenit.”</b><span class="h">Ketuk untuk cek</span><span class="v"><span class="st wait">Belum dikonfirmasi</span><br>Kami tidak menjanjikan jumlah stok. Ketersediaan dan daftar mitra diumumkan saat peluncuran, lalu diperbarui berkala.</span></button>
+<button class="rc" data-cur="Cek"><b>“Beli lewat DM atau jastip lebih murah.”</b><span class="h">Ketuk untuk cek</span><span class="v"><span class="st warn">Waspada</span><br>Pembelian di luar mitra resmi berisiko penipuan dan harga tidak wajar. Lihat bagian Beli aman.</span></button>
+<button class="rc" data-cur="Cek"><b>“Performa naik dua kali lipat di semua game.”</b><span class="h">Ketuk untuk cek</span><span class="v"><span class="st wait">Belum dikonfirmasi</span><br>Hasil bergantung pada game, resolusi, dan pengaturan grafis. Data resmi ditampilkan saat peluncuran; ulasan independen jadi pembanding.</span></button>
+<button class="rc" data-cur="Cek"><b>“Harus ganti power supply dan casing.”</b><span class="h">Ketuk untuk cek</span><span class="v"><span class="st wait">Belum dikonfirmasi</span><br>Kebutuhan daya, PSU, konektor, dan ukuran kartu dipublikasikan di halaman produk dan bisa berbeda tiap model mitra.</span></button>
+</div>
+</section>
+
+<section id="aman">
+<div class="sh rv"><h2>Beli dengan aman</h2><div><p>Beli hanya dari mitra resmi NVIDIA. Cek penjual dengan daftar tanda bahaya.</p></div></div>
+<div class="two">
+<div>
+<label class="c"><input type="checkbox" class="ck"> Meminta pembayaran atau uang muka di luar platform resmi</label>
+<label class="c"><input type="checkbox" class="ck"> Harga jauh di atas MSRP resmi</label>
+<label class="c"><input type="checkbox" class="ck"> Tidak ada invoice atau garansi resmi</label>
+<label class="c"><input type="checkbox" class="ck"> Akun baru, tanpa ulasan pembeli</label>
+<label class="c"><input type="checkbox" class="ck"> Mendesak: “sisa 1 unit, transfer sekarang”</label>
+<label class="c"><input type="checkbox" class="ck"> Tidak tercantum di daftar mitra resmi</label>
+<div class="vd" id="vd" role="status"><span class="st ok">Belum ada tanda bahaya</span> Tetap pastikan penjual ada di daftar mitra resmi.</div>
+<p style="margin-top:20px;color:var(--mut)">Menemukan penipuan? Simpan bukti, laporkan lewat @nvidiageforceid atau <i class="ph">[email pelaporan]</i>, dan hubungi bank atau platform pembayaranmu.</p>
+</div>
+<div class="tw"><table><thead><tr><th>Mitra</th><th>Jenis</th><th>Status</th></tr></thead><tbody>
+<tr><td>Mitra add-in card (AIC)</td><td>Produsen kartu</td><td><span class="st wait">Diumumkan</span></td></tr>
+<tr><td>Tokopedia</td><td>Marketplace</td><td><span class="st wait">Menunggu konfirmasi</span></td></tr>
+<tr><td>Shopee</td><td>Marketplace</td><td><span class="st wait">Menunggu konfirmasi</span></td></tr>
+<tr><td>Amazon</td><td>Marketplace</td><td><span class="st wait">Menunggu konfirmasi</span></td></tr>
+<tr><td>Retail resmi <i class="ph">[daftar]</i></td><td>Toko fisik dan online</td><td><span class="st wait">Diumumkan</span></td></tr></tbody></table>
+<p style="color:var(--mut);font-size:14px;margin-top:10px">Hanya mitra yang tercantum di daftar resmi saat peluncuran yang valid.</p></div>
+</div>
+</section>
+
+<section id="pers">
+<div class="sh rv"><h2>Ruang pers</h2><div><p>Untuk jurnalis, reviewer, dan KOL teknologi. Materi final dibuka setelah embargo.</p></div></div>
+<div class="mk">
+<button class="mc" data-d="pr" data-cur="Buka"><span>Draf, menunggu persetujuan</span><b>Siaran pers</b></button>
+<button class="mc" data-d="fs" data-cur="Buka"><span>Ringkasan</span><b>Fact sheet</b></button>
+<button class="mc" data-d="mk" data-cur="Buka"><span>Setelah embargo</span><b>Media kit</b></button>
+<button class="mc" data-d="ac" data-cur="Buka"><span>Formulir</span><b>Akreditasi media</b></button>
+</div>
+</section>
+
+<section id="daftar">
+<div class="sh rv"><h2>Ikut peluncuran</h2><div><p>Hadir langsung atau nonton dari rumah. Pendaftar hadir langsung menerima QR check-in lewat email.</p></div></div>
+<div class="two"><div>
+<div class="gf"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe4kuf01OD8wZs1zFN39JIf8aJVmDBpJBVuSB-VZUT129hJJw/viewform?embedded=true" title="Formulir pendaftaran Ikut peluncuran RTX 60 Series" loading="lazy" frameborder="0" marginheight="0" marginwidth="0">Memuat…</iframe></div>
+</div><div>
+<p style="opacity:.85;font-size:18px;font-weight:600;letter-spacing:-.02em">Daftar lewat formulir di samping.</p>
+<p style="opacity:.7;font-size:14px">Data yang kamu kirim tersimpan lewat Google Forms dan hanya dipakai untuk informasi acara sesuai persetujuan di formulir. Kalau formulir tidak tampil, <a href="https://docs.google.com/forms/d/e/1FAIpQLSe4kuf01OD8wZs1zFN39JIf8aJVmDBpJBVuSB-VZUT129hJJw/viewform" target="_blank" rel="noopener" style="text-decoration:underline">buka di tab baru</a>.</p>
+</div></div>
+</section>
+
+<section id="faq">
+<div class="sh rv"><h2>FAQ</h2><div><p>Jawaban resmi untuk pertanyaan yang paling sering muncul.</p></div></div>
+<details><summary>Berapa harga RTX 60 Series?</summary><p>Harga rekomendasi (MSRP) diumumkan saat peluncuran pada <i class="ph">[tanggal]</i> di nvidia.com dan kanal resmi. Harga akhir di Indonesia ditentukan mitra resmi dan dapat berbeda tiap model. Harga yang beredar sebelum pengumuman resmi belum dikonfirmasi.</p><a class="pill" style="margin-top:14px" href="https://www.nvidia.com/en-us/geforce/" target="_blank" rel="noopener">Situs resmi NVIDIA GeForce ↗</a></details>
+<details><summary>Kapan dan di mana bisa dibeli?</summary><p>Ketersediaan diumumkan saat peluncuran. Kartu dijual lewat mitra add-in card (AIC) dan retail resmi. Kami tidak menjanjikan jumlah stok, tetapi informasi terbaru selalu diperbarui di kanal resmi.</p><a class="pill" style="margin-top:14px" href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener">Kartu grafis GeForce resmi ↗</a></details>
+<details><summary>Bagaimana menghindari scalper dan penipuan?</summary><p>Belilah hanya dari mitra resmi. Waspadai penjual yang meminta pembayaran di luar platform resmi atau harga jauh di atas MSRP. Jika ragu, hubungi kami lewat akun resmi.</p><a class="pill" style="margin-top:14px" href="https://www.nvidia.com/en-us/geforce/" target="_blank" rel="noopener">Situs resmi NVIDIA GeForce ↗</a></details>
+<details><summary>Seberapa besar peningkatan performanya?</summary><p>Bergantung pada game, resolusi, dan pengaturan grafis, jadi data resmi ditampilkan saat peluncuran <i class="ph">[data akan dikonfirmasi]</i>. DLSS dan NVIDIA Reflex juga memengaruhi hasil. Bandingkan dengan ulasan independen.</p><a class="pill" style="margin-top:14px" href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener">Bandingkan kartu di situs resmi ↗</a></details>
+<details><summary>Apa kebutuhan daya dan apakah PC saya kompatibel?</summary><p>Daya kartu (TGP), rekomendasi power supply, konektor, dan ukuran kartu ada di halaman produk. Tiap model mitra bisa berbeda, jadi cek model yang kamu incar, serta slot PCIe dan ruang casing.</p><a class="pill" style="margin-top:14px" href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener">Cek daya dan ukuran kartu resmi ↗</a></details>
+<details><summary>Bagaimana mengikuti acara peluncuran?</summary><p>Daftar di bagian Ikut peluncuran; QR check-in dikirim ke emailmu. Atau tonton livestream. Pertanyaan bisa dikirim sebelum acara untuk dijawab di sesi Q&amp;A.</p><a class="pill" style="margin-top:14px" href="https://www.nvidia.com/en-us/geforce/news/" target="_blank" rel="noopener">Berita resmi GeForce ↗</a></details>
+<p style="margin:32px 0 12px;font-weight:600">Kanal NVIDIA</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="https://www.nvidia.com/id-id/geforce/" target="_blank" rel="noopener noreferrer">Website NVIDIA Indonesia ↗</a><a class="pill" href="https://www.instagram.com/nvidiageforceid/" target="_blank" rel="noopener noreferrer">Instagram @nvidiageforceid ↗</a><a class="pill" href="https://www.facebook.com/NVIDIAGeForceID/" target="_blank" rel="noopener noreferrer">Facebook GeForce Indonesia ↗</a><a class="pill" href="https://www.youtube.com/@NVIDIAGeForce" target="_blank" rel="noopener noreferrer">YouTube NVIDIA GeForce ↗</a><a class="pill" href="https://x.com/NVIDIAGeForce" target="_blank" rel="noopener noreferrer">X @NVIDIAGeForce ↗</a></div>
+</section>
+
+<section id="war">
+<div class="sh rv"><h2>War room <span class="st warn" style="font-size:14px;letter-spacing:0;vertical-align:middle">Internal</span></h2><div><p>Papan kerja tim PR. Data simulasi, bukan data asli NVIDIA. Semua draf AI diperiksa manusia sebelum tayang.</p></div></div>
+<div class="two"><div>
+<b>Sentimen dari <span id="mn">48.500</span> mention</b>
+<div class="mp" aria-hidden="true"><i id="mpi"></i></div><small id="mpt" aria-live="off">Mengumpulkan data… 0%</small>
+<div class="bar z" id="bar" role="img" aria-label="Sentimen: 42% positif, 23% netral, 35% negatif"><div data-s="0% positif"></div><div data-s="0% netral"></div><div data-s="0% negatif"></div></div>
+<button class="pill" id="tg">Lihat target kampanye</button>
+<p style="color:var(--mut);margin-top:16px">Target lain: bounce rate website 68% → di bawah 50%, durasi tonton video 38% → di atas 55%, engagement rate 4,8% → minimal 6%.</p>
+</div><div>
+<b>Isu dominan: klik untuk menyiapkan respons</b>
+<div id="is" style="margin-top:10px"></div><div class="rs" id="rs" hidden></div>
+</div></div>
+</section>
+</main>
+
+<div id="hub" hidden>
+<section>
+<div class="sh"><h2>Smart Hub</h2><div><p>Tanya Bot, cek mitra anti-scalper, dan mainkan Cookie Clicker RTX.</p><a class="pill" href="#hero">← Beranda</a></div></div>
+<div class="tabs" role="group" aria-label="Fitur Smart Hub"><button class="pill on" data-t="t1" aria-pressed="true">Tanya Bot &amp; Anti-Scalper</button><button class="pill" data-t="t2" aria-pressed="false">Cookie Clicker RTX</button></div>
+<div id="t1" class="hx">
+<div class="box"><h3>Asisten PR NVIDIA ID</h3><div id="log" aria-live="polite"></div>
+<div class="chips" id="ch"></div>
+<form class="ask" id="cf" style="margin:0"><input type="text" id="ci" aria-label="Pesan untuk asisten" placeholder="Ketik pertanyaanmu…" maxlength="140"><button class="pill fill">Kirim</button><button type="button" class="pill" id="cr">Reset</button></form></div>
+<div class="box"><h3>Cek mitra resmi</h3><label class="fl" for="ri">Nama toko atau mitra</label><input type="text" id="ri" placeholder="Contoh: Enterkomputer">
+<div class="res" id="rr" aria-live="polite"></div>
+<div class="chips"><button class="pill" data-s="Enterkomputer">Enterkomputer</button><button class="pill" data-s="Bhinneka">Bhinneka</button><button class="pill" data-s="Toko Murah Abadi">Toko Murah Abadi</button></div>
+<p><span class="st warn">Peringatan</span> Jangan transfer uang muka (DP) ke rekening pribadi di luar platform resmi.</p>
+<p style="color:var(--mut);font-size:13px">Daftar mitra ini simulasi. Daftar resmi diumumkan saat peluncuran.</p></div>
+</div>
+<div id="t2" class="hx" hidden>
+<div class="box" style="text-align:center"><h3>Klik cookie digital</h3>
+<button type="button" id="ck" aria-label="Klik cookie" style="border:0;background:none;padding:0;cursor:pointer;width:min(300px,80%);touch-action:manipulation;transition:transform .08s">
+<svg viewBox="0 0 200 200" style="width:100%;display:block" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="#c98a45" stroke="#8a5526" stroke-width="6"/><path d="M30 80h35l15 20h25M170 70h-40l-12 18M60 165v-25l20-15M150 150l-22-22h-20" fill="none" stroke="#76b900" stroke-width="4"/><g fill="#1d2023" stroke="#76b900" stroke-width="2"><rect x="80" y="90" width="42" height="28" rx="4"/><rect x="45" y="45" width="24" height="20" rx="3"/><rect x="128" y="42" width="20" height="24" rx="3"/><rect x="42" y="115" width="22" height="18" rx="3"/><rect x="132" y="112" width="26" height="20" rx="3"/><rect x="88" y="152" width="22" height="18" rx="3"/></g><text x="101" y="109" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">RTX60</text></svg></button>
+<p id="pop" aria-live="polite" style="font-weight:700">&nbsp;</p></div>
+<div class="box"><h3>Cookie Clicker RTX</h3><p>Seperti cookie di browser yang menyimpan data, kumpulkan cookie data dengan mengklik. Setelah 1.000 klik, kamu dapat satu kesempatan undian RTX 60.</p>
+<div class="res"><small>Cookie data terkumpul</small><div id="cp" style="font-size:44px;font-weight:800">0</div><div class="meter"><i id="cm" style="background:var(--ok)"></i></div><small id="ci2">JavaScript belum berjalan. Buka file ini di Chrome atau Edge.</small></div>
+<div class="chips"><button type="button" class="pill" id="u1"></button><button type="button" class="pill" id="u2"></button></div>
+<div class="chips"><button type="button" class="pill fill" id="dw" disabled>Ikut undian (simulasi)</button><button type="button" class="pill" id="rs2">Ulang</button><button type="button" class="pill" id="ask2">Tanya asisten bot</button></div>
+<p id="dr2" aria-live="polite"></p>
+<p style="color:var(--mut);font-size:13px"><span class="st wait">Simulasi</span> Undian hanya ilustrasi untuk prototipe akademik. Bukan undian resmi NVIDIA dan tidak ada kartu yang dibagikan.</p></div>
+</div>
+</section>
+</div>
+<footer>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="pill" href="https://www.nvidia.com/id-id/geforce/" target="_blank" rel="noopener noreferrer">Website NVIDIA Indonesia ↗</a><a class="pill" href="https://www.instagram.com/nvidiageforceid/" target="_blank" rel="noopener noreferrer">Instagram @nvidiageforceid ↗</a><a class="pill" href="https://www.facebook.com/NVIDIAGeForceID/" target="_blank" rel="noopener noreferrer">Facebook GeForce Indonesia ↗</a><a class="pill" href="https://www.youtube.com/@NVIDIAGeForce" target="_blank" rel="noopener noreferrer">YouTube NVIDIA GeForce ↗</a><a class="pill" href="https://x.com/NVIDIAGeForce" target="_blank" rel="noopener noreferrer">X @NVIDIAGeForce ↗</a></div>
+<div class="big" aria-hidden="true">RTX60</div>
+<div class="cols">
+<div><b>Tentang situs</b>Prototipe untuk proyek Digital PR Intelligence &amp; Smart Communication (Midterm, Digital Intelligent Applications in Public Relations, Communication &amp; Business Institute). Bukan situs resmi NVIDIA. Tanggal, harga, dan spesifikasi sengaja berupa placeholder.</div>
+<div><b>Disusun oleh</b>Abdullah Gilang Nugraha (25110290446)<br>Alfonsus Cleoresta Axelle Laurenza (25110290213)<br>Pramudya Wicaksono (25110290201)</div>
+<div><b>Privasi</b>Hanya data percakapan publik dan data pendaftar yang diberi persetujuan, mengacu pada <a href="https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang+nomor+27+tahun+2022" target="_blank" rel="noopener">UU No. 27 Tahun 2022</a>.</div>
+</div>
+</footer>
+
+<aside id="dr" aria-hidden="true" aria-label="Panel ruang pers"><button class="pill x" id="dx">Tutup ✕</button><h3 id="dh"></h3><div id="db"></div></aside>
+
+<template id="d-pr"><p><span class="st warn">DRAFT</span> Embargo hingga <i class="ph">[tanggal dan jam]</i>.</p>
+<div id="prt"><p><b>NVIDIA Umumkan Peluncuran GeForce RTX 60 Series di Indonesia</b></p>
+<p>Jakarta, [tanggal] – NVIDIA hari ini mengumumkan peluncuran NVIDIA GeForce RTX 60 Series untuk gamers dan kreator di Indonesia. Peluncuran digelar bersama sesi tanya jawab terbuka agar publik dapat bertanya langsung soal harga, ketersediaan, dan performa.</p>
+<p>Harga rekomendasi (MSRP): [akan dikonfirmasi]. Ketersediaan: [tanggal]. Mitra resmi: [daftar mitra].</p>
+<p>“[Kutipan juru bicara]”, kata [nama], [jabatan], NVIDIA Indonesia.</p>
+<p>Tentang NVIDIA: perusahaan teknologi multinasional yang merancang GPU dan SoC serta menjadi pemimpin global di perangkat keras dan perangkat lunak kecerdasan buatan.</p>
+<p>Kontak media: [nama], [email], [telepon].</p></div>
+<button class="pill fill" id="cp">Salin teks</button> <span id="cm"></span></template>
+<template id="d-fs"><table><tr><td>Produk</td><td>NVIDIA GeForce RTX 60 Series</td></tr><tr><td>Pengguna</td><td>Gamers, kreator konten, developer AI, profesional teknologi</td></tr><tr><td>MSRP</td><td><i class="ph">[akan dikonfirmasi]</i></td></tr><tr><td>Ketersediaan</td><td><i class="ph">[tanggal]</i></td></tr><tr><td>Spesifikasi dan TGP</td><td><i class="ph">[data resmi]</i></td></tr><tr><td>Mitra AIC dan retail</td><td><i class="ph">[daftar]</i></td></tr></table><p style="color:var(--mut)">Angka diisi hanya setelah diverifikasi tim produk.</p></template>
+<template id="d-mk"><p>Aset tersedia setelah embargo dibuka:</p><ul><li>Logo dan panduan penggunaan merek</li><li>Foto produk resolusi tinggi</li><li>Video teaser dan B-roll demo game</li><li>Rekaman keynote dan siaran pers final</li><li>Deck benchmark resmi</li></ul><button class="pill" disabled>Unduh media kit (belum tersedia)</button></template>
+<template id="d-ac"><p>Untuk jurnalis, reviewer, dan KOL teknologi yang ingin meliput atau mendapat unit ulasan.</p><label for="an">Nama</label><input type="text" id="an"><label for="ao">Media / kanal</label><input type="text" id="ao"><label for="ae">Email</label><input type="email" id="ae"><button class="pill fill" id="as" style="margin-top:14px">Ajukan akreditasi</button> <span id="am"></span><p style="color:var(--mut);font-size:14px">Prototipe: permohonan tidak dikirim.</p></template>
+
+<script>
+var $=function(s,e){return(e||document).querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+var QA=[["Berapa MSRP resmi RTX 60 Series?",128],["Apakah ada cara agar tidak kalah dari scalper?",96],["Apakah power supply lama saya cukup?",52],["Berapa peningkatan performa di game yang saya mainkan?",44]];
+var RS=[["Harga",38,"Harga resmi (MSRP) akan diumumkan saat peluncuran di nvidia.com dan kanal resmi. Angka yang beredar belum dikonfirmasi. Kami paham harga jadi perhatian utama; kirim pertanyaanmu ke sesi Q&A terbuka."],["Stok",24,"Kami tidak menjanjikan jumlah stok. Informasi ketersediaan dan daftar mitra resmi diumumkan saat peluncuran, lalu diperbarui berkala di kanal resmi."],["Scalper/penipuan",16,"Belilah hanya lewat mitra resmi. Waspadai pembayaran di luar platform dan harga jauh di atas MSRP. Jika ragu, tanyakan lewat akun resmi."],["Performa",13,"Hasil bergantung pada game, resolusi, dan pengaturan grafis. Data resmi ditampilkan saat peluncuran; ulasan independen juga bisa jadi pembanding."],["Daya/kompatibilitas",9,"Kebutuhan daya, PSU, konektor, dan ukuran kartu tercantum di halaman produk resmi dan dapat berbeda tiap model mitra."]];
+var CK=["Harga, tanggal, dan spesifikasi sudah dicek ke sumber resmi","Nada empatik, tidak menyerang kompetitor","Tidak ada janji stok atau harga yang belum dikonfirmasi","Disetujui penanggung jawab PR"];
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function qr(seed){var h=hs(seed),n=21,o="",x,y;function f(a,b){return(a<7&&b<7)||(a>13&&b<7)||(a<7&&b>13)}
+for(y=0;y<n;y++)for(x=0;x<n;x++){var on;if(f(x,y)){var ax=x%14,ay=y%14;on=(ax==0||ax==6||ay==0||ay==6||(ax>1&&ax<5&&ay>1&&ay<5))}else{h=Math.imul(h^(x*31+y*17),2654435761)>>>0;on=(h>>>13)&1}
+if(on)o+="<rect x="+x+" y="+y+" width=1 height=1 />"}
+return"<svg viewBox='-1 -1 23 23' role=img aria-label='Ilustrasi QR check-in' shape-rendering=crispEdges>"+o+"</svg>"}
+
+/* Q&A */
+var ti=0;
+var VK="rtx60_voted_v1",VD={};
+try{VD=JSON.parse(localStorage.getItem(VK)||"{}")||{}}catch(e){VD={}}
+function sv(){try{localStorage.setItem(VK,JSON.stringify(VD))}catch(e){}}
+QA.forEach(function(q){if(VD[q[0]])q[1]++});
+function rq(){var cur=QA[ti%QA.length][0];QA.sort(function(a,b){return b[1]-a[1]});ti=Math.max(0,QA.findIndex(function(q){return q[0]==cur}));
+$("#ql").innerHTML=QA.map(function(q,i){var v=VD[q[0]];return"<div class=vt><em>"+q[1]+"</em><p>"+q[0]+"</p><button class=pill data-v="+i+(v?" disabled":"")+" aria-label='Dukung pertanyaan'>"+(v?"✓ Didukung":"▲ Dukung")+"</button></div>"}).join("");tp()}
+function tp(){var q=QA[ti%QA.length],v=VD[q[0]],b=$("#tb");$("#tq").textContent="“"+q[0]+"”";$("#tv").textContent=q[1]+" suara";b.disabled=!!v;b.textContent=v?"✓ Sudah didukung":"▲ Dukung"}
+function vote(q){if(VD[q[0]])return;VD[q[0]]=1;sv();q[1]++;rq()}
+$("#ql").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b&&!b.disabled)vote(QA[+b.dataset.v])});
+$("#tb").onclick=function(){vote(QA[ti%QA.length])};
+$("#qa").onclick=function(){var i=$("#qi"),v=i.value.trim();if(!v){$("#qm").textContent="Tulis pertanyaan dulu.";return}QA.push([esc(v),1]);VD[esc(v)]=1;sv();i.value="";$("#qm").textContent="Pertanyaan ditambahkan. Prototipe: tidak dikirim.";rq()};
+rq();setInterval(function(){var b=$("#tq");b.style.opacity=0;setTimeout(function(){ti=(ti+1)%QA.length;tp();b.style.opacity=1},300)},4500);
+
+/* rumor + checker */
+$$(".rc").forEach(function(c){c.onclick=function(){c.classList.toggle("open")}});
+$$(".ck").forEach(function(c){c.onchange=function(){var n=$$(".ck:checked").length;$("#vd").innerHTML=n==0?"<span class='st ok'>Belum ada tanda bahaya</span> Tetap pastikan penjual ada di daftar mitra resmi.":n<3?"<span class='st wait'>Hati-hati</span> Ada "+n+" tanda bahaya. Verifikasi dulu ke akun resmi sebelum membayar.":"<span class='st warn'>Hindari</span> Ada "+n+" tanda bahaya. Jangan bayar, simpan bukti, dan laporkan."}});
+
+/* drawer */
+var dr=$("#dr"),T={pr:"Siaran pers",fs:"Fact sheet",mk:"Media kit",ac:"Akreditasi"},lastB;
+function od(k,b){lastB=b;$("#dh").textContent=T[k];$("#db").innerHTML=$("#d-"+k).innerHTML;dr.classList.add("on");dr.setAttribute("aria-hidden","false");$("#dx").focus();
+var cp=$("#cp");if(cp)cp.onclick=function(){var tx=$("#prt").innerText;(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){$("#cm").textContent=" Tersalin."},function(){$("#cm").textContent=" Gagal menyalin; blok teks manual."})};
+var as=$("#as");if(as)as.onclick=function(){var ok=$("#an").value.trim()&&$("#ao").value.trim()&&/^\S+@\S+\.\S+$/.test($("#ae").value.trim());$("#am").textContent=ok?" Permohonan dicatat (demo). Tim PR akan menghubungi setelah verifikasi.":" Lengkapi nama, media, dan email yang valid."}}
+function cd(){dr.classList.remove("on");dr.setAttribute("aria-hidden","true");if(lastB)lastB.focus()}
+$$(".mc").forEach(function(b){b.onclick=function(){od(b.dataset.d,b)}});$("#dx").onclick=cd;
+document.addEventListener("keydown",function(e){if(e.key=="Escape")cd()});
+
+/* war room */
+var SV=[[42,55,"positif"],[23,25,"netral"],[35,20,"negatif"]],SC=[0,0,0],RM=matchMedia("(prefers-reduced-motion:reduce)").matches,bar=$("#bar"),introDone=false;
+function tw(a,b,ms,fn,dn){if(RM){fn(b);if(dn)dn();return}var t0=null;function f(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);fn(a+(b-a)*e);if(p<1)requestAnimationFrame(f);else if(dn)dn()}requestAnimationFrame(f)}
+function lbl(i,v){bar.children[i].dataset.s=Math.round(v)+"% "+SV[i][2];SC[i]=v}
+function intro(){if(introDone)return;introDone=true;bar.classList.remove("z");
+SV.forEach(function(r,i){tw(0,r[+bar.classList.contains("t")],1100,function(v){lbl(i,v)})});
+$("#mpi").style.width="100%";
+tw(0,48500,1800,function(v){var n=Math.round(v);$("#mn").textContent=n.toLocaleString("id-ID");var p=Math.round(n/485);$("#mpt").textContent=p<100?"Mengumpulkan data… "+p+"%":"100% mention terkumpul"})}
+SV.forEach(function(r,i){lbl(i,0)});$("#mn").textContent="0";
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();intro()}},{threshold:.35}).observe(bar);
+$("#tg").onclick=function(){intro();var on=bar.classList.toggle("t");this.textContent=on?"Kembali ke data awal":"Lihat target kampanye";SV.forEach(function(r,i){tw(SC[i],r[on?1:0],900,function(v){lbl(i,v)})})};
+$("#is").innerHTML=RS.map(function(r,i){return"<button class=iss data-i="+i+"><span>"+r[0]+"</span><i style='width:"+r[1]*2+"%'></i><span>"+r[1]+"%</span></button>"}).join("");
+var CKS={};
+$("#is").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;var k=+b.dataset.i,r=RS[k],x=$("#rs"),st=CKS[k]||(CKS[k]=CK.map(function(){return false})),n=0;x.hidden=false;
+x.innerHTML="<b>Draf respons: "+r[0]+"</b><p>"+r[2]+"</p>"+CK.map(function(c,j){return"<label class=c><input type=checkbox class=ap data-j="+j+(st[j]?" checked":"")+"> "+c+"</label>"}).join("")+"<button class='pill fill' id=apb style='margin-top:12px'>Setujui dan jadwalkan</button> <span id=apm role=status></span>";
+$$(".ap").forEach(function(c){c.onchange=function(){st[+c.dataset.j]=c.checked}});
+$("#apb").onclick=function(){n++;var m=st.filter(function(v){return !v}).length;$("#apm").textContent=" Dijadwalkan (demo)"+(n>1?" · "+n+"×":"")+"."+(m?" Catatan: "+m+" dari "+CK.length+" poin cek belum dicentang.":" Semua poin cek sudah lengkap.")}});
+
+/* hero slider */
+(function(){var sl=$("#sl");if(!sl)return;var S=$$("#sl .sl-s"),D=$$("#sl .sl-d button"),c=0,x0=null;
+function go(n){c=(n+S.length)%S.length;S.forEach(function(s,i){s.classList.toggle("on",i==c)});D.forEach(function(d,i){d.classList.remove("on");d.classList.toggle("done",i<c);if(i==c){void d.offsetWidth;d.classList.add("on")}})}
+D.forEach(function(d,i){d.onclick=function(){go(i)};d.querySelector("i").addEventListener("animationend",function(){go(c+1)})});
+$("#sl .p").onclick=function(){go(c-1)};$("#sl .n").onclick=function(){go(c+1)};
+sl.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+sl.addEventListener("touchend",function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(c+(d<0?1:-1));x0=null});
+sl.addEventListener("keydown",function(e){if(e.key=="ArrowRight")go(c+1);if(e.key=="ArrowLeft")go(c-1)});
+go(0)})();
+
+/* theme, marquee, cursor, reveal, nav */
+$("#th").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+$("#mq").textContent="Tanya apa saja ✦ Harga resmi saat peluncuran ✦ Beli hanya di mitra resmi ✦ Kami jawab apa adanya ✦ ".repeat(6);
+var cu=$("#cur");if(matchMedia("(pointer:fine)").matches){document.addEventListener("pointermove",function(e){cu.style.opacity=1;cu.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)";var t=e.target.closest("[data-cur]");cu.classList.toggle("big",!!t);cu.textContent=t?t.dataset.cur:""})}
+$$("#hero .ht,#hero .hg").forEach(function(e){e.classList.add("rv")});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var c=e.target.classList;
+if(e.intersectionRatio>=.12)c.add("in");
+else if(!e.isIntersecting){c.remove("in");c.toggle("atas",e.boundingClientRect.top<0)}})},{threshold:[0,.12]});$$(".rv").forEach(function(e){io.observe(e)});
+var nv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)$$("nav .ls a").forEach(function(a){a.classList.toggle("cur",a.getAttribute("href")=="#"+e.target.id)})})},{rootMargin:"-40% 0px -55% 0px"});$$("main section").forEach(function(s){nv.observe(s)});
+
+/* preloader */
+var pre=$("#pre"),pc=$("#pc"),M=["Memuat harga resmi… belum ada, kok.","Menegosiasi dengan scalper… gagal.","Menerjemahkan jargon AI ke bahasa manusia…","Menyiapkan sesi tanya jawab terbuka…"],p=0,dn=false;
+function end(){if(dn)return;dn=true;pre.style.transform="translateY(-100%)";setTimeout(function(){pre.remove()},900)}
+pre.onclick=end;
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)end();else{var tm=setInterval(function(){p+=Math.ceil(Math.random()*9);if(p>=100){p=100;clearInterval(tm);setTimeout(end,300)}pc.textContent=p;$("#pm").textContent=M[Math.min(3,p/26|0)]},90)}
+</script>
+<script>
+(function(){
+var F={harga:["💰 Harga resmi","Berapa harga resmi RTX 60 Series di Indonesia?","Harga rekomendasi (MSRP) diumumkan saat peluncuran di <b>nvidia.com/id</b> dan kanal resmi. Harga yang beredar sebelum itu belum terkonfirmasi.",/harga|msrp|berapa/],
+stok:["📦 Stok & jadwal","Apakah stok tersedia dan kapan bisa dibeli?","Kartu dijual bertahap lewat mitra add-in card (AIC) dan ritel resmi. Jadwal terbaru diperbarui di <b>@nvidiageforceid</b>.",/stok|kapan|beli|jadwal/],
+scalper:["🛡️ Hindari scalper","Bagaimana menghindari scalper dan penipuan?","Beli hanya dari mitra resmi (cek di panel Cek mitra resmi). Waspadai permintaan DP di luar platform resmi atau harga jauh di atas MSRP.",/scalp|tipu|penipu|aman/],
+performa:["⚡ Performa nyata","Seberapa besar peningkatan performanya?","Performa game, DLSS, dan NVIDIA Reflex ditampilkan lewat demo saat peluncuran. Tunggu juga ulasan independen dari reviewer.",/performa|fps|dlss|reflex/],
+event:["🎟️ Ikut launch event","Bagaimana cara ikut acara peluncuran?","<a href='#daftar'>Daftar online</a> untuk hadir langsung, lalu QR check-in dikirim ke email. Bisa juga nonton livestream dan kirim pertanyaan untuk sesi Q&amp;A.",/event|acara|daftar|ikut/]};
+var log=$("#log"),gen=0;
+function say(h,me){var d=document.createElement("div");d.className="msg"+(me?" me":"");d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+var seen={},next=null;
+var ASK={harga:"Mau tahu soal harga resminya?",stok:"Mau tahu soal stok dan jadwalnya?",scalper:"Mau tips menghindari scalper?",performa:"Penasaran soal performanya?",event:"Mau tahu cara ikut acara peluncurannya?"};
+function reply(a,k){if(k)seen[k]=1;var ks=Object.keys(ASK),left=ks.filter(function(x){return!seen[x]});if(!left.length){seen={};left=ks.filter(function(x){return x!=k})}next=left[0];
+a+="<br><br><b>"+ASK[next]+"</b> Ketik “boleh” atau pilih topik di bawah.";var t=say("Mengetik…"),g=gen;setTimeout(function(){if(g!=gen)return;t.innerHTML=a;log.scrollTop=log.scrollHeight},600)}
+var SM=[
+[/apa kabar|gimana kabar|how are you/,"Kabar baik, terima kasih sudah bertanya! Semoga kamu juga sehat."],
+[/assalamu/,"Waalaikumsalam! Senang kamu mampir."],
+[/selamat (pagi|siang|sore|malam)/,"Selamat datang dan salam hangat juga!"],
+[/\b(halo+|hallo|hai+|hi|hey|hello|permisi)\b/,"Halo juga! Senang bisa ngobrol denganmu."],
+[/siapa (kamu|anda)|kamu siapa|nama ?mu/,"Saya Asisten PR untuk prototipe pusat informasi RTX 60 Series. Saya bot dengan jawaban terprogram, bukan manusia."],
+[/terima ?kasih|makasih|thanks|thank you/,"Sama-sama! Senang bisa membantu."],
+[/\b(bye|dadah|sampai jumpa)\b/,"Sampai jumpa! Jangan lupa pantau kanal resmi ya."],
+[/bisa apa|bantu|tolong|\bmenu\b/,"Saya bisa bantu soal harga, stok, cara beli aman, performa, dan acara peluncuran. Ada juga game Cookie Clicker RTX."],
+[/\b(pc|psu|casing|kompatib\w*|spek|spesifikasi|game)\b/,"Mau main? Buka tab <b>Cookie Clicker RTX</b>. Soal kebutuhan daya dan kompatibilitas PC, lihat <a href='#faq'>FAQ</a>."]];
+function answer(v){v=v.toLowerCase();
+var k=["harga","scalper","performa","event","stok"].find(function(x){return F[x][3].test(v)});
+if(k)return[F[k][2],k];
+if(next&&/^(ya+|iya|boleh|mau|oke?|lanjut|yes)\b/.test(v))return[F[next][2],next];
+if(/^(tidak|nggak|enggak|gak|ga)\b/.test(v))return["Baik, tidak apa-apa."];
+var m=SM.find(function(x){return x[0].test(v)});
+return[m?m[1]:"Hmm, saya belum punya jawaban untuk itu. Pertanyaanmu bisa dikirim lewat <a href='#tanya'>Tanya langsung</a>."]}
+function reset(){gen++;seen={};next=null;log.innerHTML="";say("Halo! Saya Asisten PR NVIDIA Indonesia 👋 Pilih topik di bawah atau ketik pertanyaanmu. Saya jawab apa adanya.")}
+$("#ch").innerHTML=Object.keys(F).map(function(k){return"<button type=button class=pill data-k="+k+">"+F[k][0]+"</button>"}).join("");
+$("#ch").onclick=function(e){var b=e.target.closest("[data-k]");if(b){var f=F[b.dataset.k];say(f[1],1);reply(f[2],b.dataset.k)}};
+$("#cf").onsubmit=function(e){e.preventDefault();var v=$("#ci").value.trim();if(!v)return;say(esc(v),1);$("#ci").value="";var r=answer(v);reply(r[0],r[1])};
+$("#cr").onclick=reset;reset();
+
+var R=["enterkomputer","bhinneka","tokopedia official","shopee mall","nvidia official store","ags","blibli official","els computer","viraindo"];
+function ver(){var v=$("#ri").value.trim().toLowerCase().replace(/\s+/g," "),o=$("#rr");o.innerHTML=!v?"Ketik nama lengkap toko atau pilih contoh di bawah.":R.indexOf(v)>-1?"<span class='st ok'>Ada di daftar simulasi</span><p>Tetap pastikan transaksi lewat platform resmi.</p>":"<span class='st warn'>Belum terdaftar, waspada</span><p>Nama ini tidak cocok dengan daftar simulasi mitra resmi. Hindari transfer langsung.</p>"}
+$("#ri").oninput=ver;$$("[data-s]").forEach(function(b){if(b.tagName=="BUTTON")b.onclick=function(){$("#ri").value=b.dataset.s;ver()}});ver();
+
+function tab(id){$$("[data-t]").forEach(function(b){var on=b.dataset.t==id;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);$("#"+b.dataset.t).hidden=!on})}
+$$("[data-t]").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});$("#ask2").onclick=function(){tab("t1");$("#ci").focus()};
+
+function route(){var on=location.hash=="#smart-hub",was=!$("#hub").hidden;$("#hub").hidden=!on;$("main").hidden=on;
+if(on){$$("nav .ls a").forEach(function(a){a.classList.toggle("cur",a.id=="hl")});scrollTo({top:0,behavior:"instant"})}
+else{$("#hl").classList.remove("cur");if(was){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}}}
+addEventListener("hashchange",route);route();
+})();
+</script>
+<script>
+(function(){
+var $=function(q){return document.querySelector(q)},K="rtx60_cookie_v1",S;
+function baru(){return{k:0,c:0,p:1,a:0,u:0}}
+S=baru();try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+function harga1(){return 50*S.p*S.p}function harga2(){return 100*(S.a+1)*(S.a+1)}
+function show(){var n=Math.floor(S.k/1000)-S.u;
+$("#cp").textContent=S.c.toLocaleString("id-ID");$("#cm").style.width=(n>0?100:S.k%1000/10)+"%";
+$("#ci2").textContent=S.k.toLocaleString("id-ID")+" klik. "+(n>0?"Kesempatan undian tersedia: "+n:(1000-S.k%1000)+" klik lagi untuk kesempatan undian.");
+$("#u1").textContent="⚡ Klik +1 ("+harga1()+" cookie)";$("#u2").textContent="🖥️ GPU otomatis +1/detik ("+harga2()+" cookie)";
+$("#u1").disabled=S.c<harga1();$("#u2").disabled=S.c<harga2();$("#dw").disabled=n<1;
+try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+$("#ck").onclick=function(){S.k++;S.c+=S.p;var b=this;b.style.transform="scale(.93)";setTimeout(function(){b.style.transform=""},80);$("#pop").textContent="+"+S.p+" cookie";if(S.k%1000==0)$("#pop").textContent="🎉 1.000 klik! Kesempatan undian terbuka.";show()};
+$("#ck").onkeydown=function(e){if(e.repeat)e.preventDefault()};
+$("#u1").onclick=function(){var h=harga1();if(S.c>=h){S.c-=h;S.p++;show()}};
+$("#u2").onclick=function(){var h=harga2();if(S.c>=h){S.c-=h;S.a++;show()}};
+$("#dw").onclick=function(){if(Math.floor(S.k/1000)<=S.u)return;S.u++;$("#dr2").innerHTML=Math.random()<.1?"<b>🏆 Selamat, kamu menang RTX 60! (simulasi)</b>":"<b>Belum beruntung. Kumpulkan 1.000 klik lagi.</b>";show()};
+$("#rs2").onclick=function(){S=baru();$("#dr2").textContent="";$("#pop").textContent="";show()};
+setInterval(function(){if(S.a){S.c+=S.a;show()}},1000);
+show();
+})();
+</script>
+</body>
+</html>
